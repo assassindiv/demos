@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightline Dental demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a1a);--ink:light-dark(#0c2626,#e4f4f2);--soft:light-dark(#d9f3ef,#0f2e2d);--teal:light-dark(#0e8f8a,#3cc2bb);--coral:#ff6b5a;--mut:light-dark(#4a6766,#9dbcba);--line:light-dark(#cfe5e2,#1d4442)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}button,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.demo{background:var(--coral);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+nav{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;display:flex;gap:8px;align-items:center}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px}.links a{text-decoration:none;color:var(--mut);font-weight:600}
+.hero{background:var(--soft)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{font-size:17px;color:var(--mut);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.primary{background:var(--teal);color:#fff}.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-weight:600}.facts span{white-space:nowrap}
+.scene svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.scene{order:-1}}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:24px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:20px;margin:12px 0 6px}.card p{margin:0;color:var(--mut)}
+.price{margin-top:12px;font-weight:800;color:var(--teal);white-space:nowrap}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+h2{font-size:clamp(28px,3.5vw,38px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px}
+.hours{list-style:none;padding:0;margin:18px 0 0}.hours li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.hours b{white-space:nowrap}
+form{display:grid;gap:14px;background:var(--soft);padding:24px;border-radius:20px}
+label{display:grid;gap:6px;font-weight:600}
+input,select{font-size:16px;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ok{display:none;background:var(--teal);color:#fff;padding:14px;border-radius:12px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+footer{background:var(--teal);color:#fff}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #0004;z-index:5}
+.chatbtn{position:fixed;right:88px;bottom:22px;z-index:5;background:var(--ink);color:var(--bg)}
+.chat{position:fixed;right:18px;bottom:90px;width:min(340px,calc(100vw - 36px));background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0003;display:none;flex-direction:column;z-index:6;overflow:hidden}
+.chat.open{display:flex}
+.chat header{background:var(--teal);color:#fff;padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.msgs{padding:12px;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
+.m{padding:9px 12px;border-radius:14px;max-width:85%}.bot{background:var(--soft)}.me{background:var(--teal);color:#fff;align-self:flex-end}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}.qs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.chat form{background:none;padding:10px;display:flex;gap:8px;border-top:1px solid var(--line);border-radius:0}.chat input{flex:1}
+@media(max-width:600px){.chatbtn{right:84px;padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website: clinic name, prices and details are samples</div>
+<nav>
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 4c3-2 5 0 7 0s4-2 7 0 2 9 0 13-2 7-4 7-2-6-3-6-1 6-3 6-2-3-4-7-3-11 0-13z" fill="var(--teal)"/></svg>Brightline Dental</div>
+  <div class="links"><a href="#services">Services</a><a href="#hours">Timings</a><a href="#book">Book</a></div>
+</nav>
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Gentle dental care, booked in a minute</h1>
+      <p>Check-ups, cleaning, braces and root canal treatment by experienced dentists, in a calm clinic near you.</p>
+      <div class="cta">
+        <a class="btn primary" href="#book">Book an appointment</a>
+        <a class="btn ghost" href="https://wa.me/918797154498?text=Hi%2C%20I%27d%20like%20to%20book%20a%20check-up" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <div class="facts"><span>Open 6 days</span><span>Evening slots</span><span>Card &amp; UPI accepted</span></div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 520 380">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6f2f0"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a59f"/><stop offset="1" stop-color="#0b6f6b"/></linearGradient></defs>
+        <circle cx="290" cy="190" r="170" fill="var(--teal)" opacity=".14"/>
+        <rect x="60" y="300" width="420" height="22" rx="11" fill="var(--teal)" opacity=".25"/>
+        <path d="M120 300 L150 210 Q160 185 190 190 L300 205 Q330 210 335 240 L340 270 L180 270 L170 300Z" fill="url(#g2)"/>
+        <path d="M150 210 Q120 140 150 110 Q170 95 180 120 L190 190Z" fill="#0b6f6b"/>
+        <rect x="230" y="270" width="16" height="32" fill="#0b5552"/>
+        <path d="M380 300 L380 90 Q380 70 360 70 L300 70" stroke="#6c8b8a" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="290" cy="80" rx="34" ry="16" fill="#ffd27a"/><ellipse cx="290" cy="76" rx="30" ry="10" fill="#fff4d6"/>
+        <g transform="translate(330 120)">
+          <path d="M0 20c20-22 42-6 60-6s40-16 60 6 8 70-4 104-12 46-24 46-10-40-32-40-20 40-32 40-12-12-24-46S-20 42 0 20z" fill="url(#g1)" stroke="#bcd8d4" stroke-width="3"/>
+          <path d="M22 34c10-8 22-4 30 0" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <circle cx="44" cy="80" r="6" fill="#0c2626"/><circle cx="78" cy="80" r="6" fill="#0c2626"/>
+          <path d="M46 100q15 14 30 0" stroke="#0c2626" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M470 110l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="var(--coral)"/>
+        <path d="M300 40l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="var(--coral)" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Treatments we offer</h2>
+    <div class="sgrid" id="svc"></div>
+  </div>
+</section>
+<section class="band" id="hours">
+  <div class="wrap two">
+    <div>
+      <h2>Clinic timings</h2>
+      <ul class="hours">
+        <li><span>Monday to Friday</span><b>10:00 am – 8:30 pm</b></li>
+        <li><span>Saturday</span><b>10:00 am – 6:00 pm</b></li>
+        <li><span>Sunday</span><b>Emergencies only</b></li>
+      </ul>
+      <p style="color:var(--mut)">Shop 12, Main Market Road, Your City. Parking available.</p>
+    </div>
+    <form id="book" novalidate>
+      <h3 style="font-size:24px">Request an appointment</h3>
+      <label>Name<input id="n" required autocomplete="name"></label>
+      <label>Phone<input id="p" type="tel" required autocomplete="tel"></label>
+      <label>Treatment<select id="t"></select></label>
+      <label>Preferred day<input id="d" type="date"></label>
+      <button class="btn primary" type="submit">Send request</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+<footer class="band"><div class="wrap"><b>Brightline Dental</b><span>Phone: +91 00000 00000</span><span>Website by Divyanshu Puri · WhatsApp/Call +91 87971 54498</span></div></footer>
+<a class="wa" href="https://wa.me/918797154498?text=Hi%20Divyanshu%2C%20I%20saw%20your%20demo%20website" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<button class="btn chatbtn" id="cb">Ask us</button>
+<div class="chat" id="chat" role="dialog" aria-label="Clinic assistant">
+  <header>Clinic assistant <button id="cx" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer" aria-label="Close">×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="qs" id="qs"></div>
+  <form id="cf"><input id="ci" placeholder="Type a question" aria-label="Your question"><button class="btn primary" type="submit">Send</button></form>
+</div>
+<script>
+{
+const svc=[["Check-up & cleaning","Full exam, scaling and polishing.","from ₹799"],["Root canal","Painless, single or two-sitting RCT.","from ₹4,500"],["Braces & aligners","Metal, ceramic and clear aligners.","from ₹35,000"],["Teeth whitening","Brighter smile in one visit.","from ₹6,000"]];
+const icon='<div class="ico"><svg width="22" height="22" viewBox="0 0 26 26"><path d="M6 4c3-2 5 0 7 0s4-2 7 0 2 9 0 13-2 7-4 7-2-6-3-6-1 6-3 6-2-3-4-7-3-11 0-13z" fill="var(--teal)"/></svg></div>';
+document.getElementById('svc').innerHTML=svc.map(s=>`<div class="card">${icon}<h3>${s[0]}</h3><p>${s[1]}</p><div class="price">${s[2]}</div></div>`).join('');
+document.getElementById('t').innerHTML=svc.map(s=>`<option>${s[0]}</option>`).join('');
+const f=document.getElementById('book'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.trim();
+ok.style.display='block';ok.textContent=n&&p?`Thanks ${n}! On the live site this request goes straight to the clinic's WhatsApp and email.`:'Please add your name and phone number.';});
+const faq=[["timings","We're open Mon–Fri 10 am–8:30 pm and Sat 10 am–6 pm. Sunday is for emergencies."],["price","A check-up with cleaning starts at ₹799. Root canal from ₹4,500, braces from ₹35,000."],["pain","Most treatments are done under local anaesthesia, so they're close to painless."],["location","We're at Shop 12, Main Market Road, with parking available."],["book","Use the booking form or tap the green WhatsApp button and we'll confirm a slot."]];
+const keys={timings:/time|open|hour|sunday|close/i,price:/price|cost|fee|charge|₹|rs/i,pain:/pain|hurt|scared|fear/i,location:/where|address|locat|park/i,book:/book|appoint|slot/i};
+const msgs=document.getElementById('msgs'),chat=document.getElementById('chat');
+const add=(t,c)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e6};
+const answer=q=>{const k=Object.keys(keys).find(k=>keys[k].test(q));add(k?faq.find(x=>x[0]===k)[1]:"Good question! I'll pass this to the clinic team. You can also WhatsApp us for a quick reply.",'bot')};
+document.getElementById('qs').innerHTML=["Timings?","Prices?","Does it hurt?","Where are you?"].map(q=>`<button type="button">${q}</button>`).join('');
+document.getElementById('qs').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){add(e.target.textContent,'me');answer(e.target.textContent)}});
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ci');if(!i.value.trim())return;add(i.value,'me');answer(i.value);i.value=''});
+let started=false;
+document.getElementById('cb').addEventListener('click',()=>{chat.classList.toggle('open');if(!started){started=true;add("Hi! I can help with timings, prices and bookings. What would you like to know?",'bot')}});
+document.getElementById('cx').addEventListener('click',()=>chat.classList.remove('open'));
+}
+</script>
+</body>
+</html>
